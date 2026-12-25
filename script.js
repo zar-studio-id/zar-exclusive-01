@@ -29,7 +29,31 @@
   $("closingTitle").textContent = cfg.couple.shortTitle;
   $("heroDate").textContent = cfg.couple.dateDisplay;
 
-  $("coverPhoto").src = cfg.couple.coverPhoto;
+  // 2 foto bergantian otomatis di dalam bingkai frame-ornate sampul
+  const coverPhotos = Array.isArray(cfg.couple.coverPhotos) && cfg.couple.coverPhotos.length >= 2
+    ? cfg.couple.coverPhotos
+    : [cfg.couple.coverPhoto, cfg.couple.saveDatePhoto || cfg.couple.coverPhoto].filter(Boolean);
+  const cSlideA = $("coverSlideA");
+  const cSlideB = $("coverSlideB");
+  if (cSlideA && cSlideB && coverPhotos.length) {
+    let cIdx = 0;
+    let cShowA = true;
+    cSlideA.src = coverPhotos[0];
+    cSlideA.classList.add("active");
+    if (coverPhotos.length > 1) {
+      cSlideB.src = coverPhotos[1];
+      setInterval(() => {
+        if ($("cover").classList.contains("opened")) return;
+        cIdx = (cIdx + 1) % coverPhotos.length;
+        const incoming = cShowA ? cSlideB : cSlideA;
+        const outgoing = cShowA ? cSlideA : cSlideB;
+        incoming.src = coverPhotos[cIdx];
+        incoming.classList.add("active");
+        outgoing.classList.remove("active");
+        cShowA = !cShowA;
+      }, 3800);
+    }
+  }
   $("closingPhoto").src = cfg.couple.closingPhoto;
   $("saveDateSection").style.backgroundImage = `url('${cfg.couple.saveDatePhoto}')`;
 

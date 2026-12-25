@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css?v=3" />
+  <link rel="stylesheet" href="style.css?v=4" />
 </head>
 <body class="locked">
   <div class="shell">
@@ -33,18 +33,22 @@
       </div>
 
       <div class="cover-card cons-frame border-anim">
+        <div class="cover-bg-slides" aria-hidden="true">
+          <img id="coverSlideA" class="cover-slide active" src="" alt="" />
+          <img id="coverSlideB" class="cover-slide" src="" alt="" />
+          <span class="cover-slide-scrim"></span>
+        </div>
         <span class="ornate-overlay" data-layer="frameOrnate" aria-hidden="true"></span>
         <span class="border-shimmer" aria-hidden="true"></span>
-        <div class="monogram c-stagger c-d1" id="coverMonogram">A&amp;C</div>
-        <p class="eyebrow c-stagger c-d2">THE ROYAL WEDDING OF</p>
-        <div class="cover-oval royal-oval c-stagger c-d3">
-          <img id="coverPhoto" src="" alt="Foto Mempelai" />
-          <span class="oval-ornate-overlay" data-layer="frameOval" aria-hidden="true"></span>
+        <div class="cover-content">
+          <div class="monogram c-stagger c-d1" id="coverMonogram">A&amp;C</div>
+          <p class="eyebrow c-stagger c-d2">THE ROYAL WEDDING OF</p>
+          <div class="cover-divider c-stagger c-d3" aria-hidden="true"></div>
+          <h1 class="cover-title c-stagger c-d4" id="coverTitle">Ardian &amp; Clara</h1>
+          <p class="dear c-stagger c-d5">Kepada Yth.</p>
+          <p class="guest c-stagger c-d5" id="guestName">Nama Tamu</p>
+          <button class="btn-main btn-shimmer c-stagger c-d6" id="openBtn" type="button">Buka Undangan</button>
         </div>
-        <h1 class="cover-title c-stagger c-d4" id="coverTitle">Ardian &amp; Clara</h1>
-        <p class="dear c-stagger c-d5">Kepada Yth.</p>
-        <p class="guest c-stagger c-d5" id="guestName">Nama Tamu</p>
-        <button class="btn-main btn-shimmer c-stagger c-d6" id="openBtn" type="button">Buka Undangan</button>
       </div>
     </section>
 
@@ -391,7 +395,7 @@
     <div class="toast" id="toast">Tersalin</div>
   </div>
 
-  <script src="config.js"></script>
-  <script src="script.js"></script>
+  <script src="config.js?v=4"></script>
+  <script src="script.js?v=4"></script>
 </body>
 </html>

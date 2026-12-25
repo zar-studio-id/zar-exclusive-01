@@ -25,6 +25,11 @@ window.EXCLUSIVE_CONFIG = {
     dateDisplay: "18 . 07 . 2027",
     targetDateISO: "2027-07-18T09:00:00+07:00",
     coverPhoto: "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=800&q=80",
+    // 2 foto bergantian di dalam bingkai frame-ornate pada halaman sampul (cover)
+    coverPhotos: [
+      "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=800&q=80",
+      "https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=800&q=80"
+    ],
     saveDatePhoto: "https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=900&q=80",
     closingPhoto: "https://images.unsplash.com/photo-1529634806980-85c3dd6d34ac?auto=format&fit=crop&w=800&q=80",
     bride: {
