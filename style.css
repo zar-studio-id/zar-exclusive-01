@@ -94,25 +94,77 @@ body.locked { overflow: hidden; height: 100svh; }
   border-radius: 6px;
 }
 .ornate-overlay {
-  position: absolute; inset: -28px -32px; z-index: 5; pointer-events: none;
+  position: absolute; inset: 0; z-index: 5; pointer-events: none;
   background-size: 100% 100%; background-position: center; background-repeat: no-repeat;
-  opacity: 0.98;
+  opacity: 0.99;
   animation: frameGlow 6s ease-in-out infinite alternate;
 }
-.cover-card.cons-frame { width: 84%; max-width: 336px; padding: 62px 34px 54px; overflow: visible; border-color: transparent; }
-.quote-box.cons-frame { margin: 30px 26px; padding: 60px 32px 54px; overflow: visible; border-color: transparent; }
-.ev-card.cons-frame { margin: 34px 26px; padding: 62px 30px 56px; overflow: visible; border-color: transparent; }
-.stream-card.cons-frame { margin: 30px 26px; padding: 60px 30px 54px; overflow: visible; border-color: transparent; }
-.gift-wrap.cons-frame { margin: 30px 26px; padding: 60px 28px 54px; overflow: visible; border-color: transparent; }
-.wishes-card.cons-frame { margin: 30px 24px; padding: 58px 26px 52px; overflow: visible; border-color: transparent; }
-.album-cover-card { padding: 7px; max-width: 294px; border-radius: 10px; background: var(--paper); overflow: hidden; }
+/* Background kartu berada strictly di DALAM bukaan emas agar sudut putih tidak keluar bingkai */
+.cover-card.cons-frame,
+.quote-box.cons-frame,
+.ev-card.cons-frame,
+.stream-card.cons-frame,
+.gift-wrap.cons-frame,
+.wishes-card.cons-frame {
+  width: 100%; max-width: 396px; margin: 0 auto;
+  background: transparent; border: none; box-shadow: none; overflow: visible;
+}
+.cover-card.cons-frame::before,
+.quote-box.cons-frame::before,
+.ev-card.cons-frame::before,
+.stream-card.cons-frame::before,
+.gift-wrap.cons-frame::before,
+.wishes-card.cons-frame::before {
+  content: ""; position: absolute; inset: 14% 17% 12% 17%; z-index: 0;
+  border-radius: 4px; pointer-events: none;
+}
+.cover-card.cons-frame::before { background: rgba(255, 253, 247, 0.96); }
+.quote-box.cons-frame::before { background: rgba(9, 29, 23, 0.72); }
+.ev-card.cons-frame::before { background: rgba(255, 253, 247, 0.96); }
+.stream-card.cons-frame::before { background: rgba(255, 253, 247, 0.96); }
+.gift-wrap.cons-frame::before { background: rgba(9, 29, 23, 0.72); }
+.wishes-card.cons-frame::before { background: rgba(255, 253, 247, 0.96); }
+
+/* Safe padding sesuai bukaan bersih frame-ornate.webp agar 0 teks menyentuh ukiran */
+.cover-card.cons-frame { padding: 78px 66px 70px; }
+.quote-box.cons-frame { padding: 74px 72px 66px; }
+.ev-card.cons-frame { padding: 80px 68px 72px; }
+.stream-card.cons-frame { padding: 84px 72px 72px; }
+.gift-wrap.cons-frame { padding: 74px 70px 66px; }
+.wishes-card.cons-frame { padding: 108px 66px 82px; }
+
+.album-cover-card { padding: 7px; max-width: 294px; border-radius: 10px; background: var(--paper); overflow: hidden; margin: 0 auto; }
 .album-cover-card .album-cover-stage { border-radius: 6px; }
-/* Sedikit rapikan font dalam kartu frame-ornate agar tidak menyentuh ukiran */
-.cons-frame .serif-title { font-size: 20px; }
-.cons-frame .quote-txt { font-size: 17px; }
-.cons-frame .lead { font-size: 12.2px; }
-.cons-frame .ev-num { font-size: 42px; }
-.cons-frame .ev-card h3 { font-size: 18px; }
+
+/* Tipografi proporsional di dalam bingkai ukir */
+.cons-frame .eyebrow { font-size: 9px; letter-spacing: 0.22em; margin-bottom: 6px; }
+.cons-frame .serif-title { font-size: 18px; line-height: 1.25; margin-bottom: 8px; }
+.cons-frame .quote-txt { font-size: 14px; line-height: 1.62; margin-bottom: 10px; }
+.cons-frame .quote-src { font-size: 10.5px; }
+.cons-frame .lead { font-size: 11px; line-height: 1.55; margin-bottom: 12px; }
+.cons-frame .stream-meta { font-size: 11.5px; margin-bottom: 2px; }
+.cons-frame .stream-plat { font-size: 10.5px; margin-bottom: 12px; }
+.cons-frame .btn-main,
+.cons-frame .btn-gold { padding: 9px 16px; font-size: 9.5px; letter-spacing: 0.1em; }
+.cons-frame .ev-num { font-size: 38px; }
+.cons-frame .ev-day,
+.cons-frame .ev-my,
+.cons-frame .ev-time,
+.cons-frame .ev-venue,
+.cons-frame .ev-addr { font-size: 11px; line-height: 1.45; }
+.cons-frame .ev-card h3 { font-size: 17px; }
+.cons-frame .stat-row { gap: 8px; margin: 8px 0 10px; }
+.cons-frame .stat { padding: 8px 4px; }
+.cons-frame .stat strong { font-size: 18px; }
+.cons-frame .stat span { font-size: 9.5px; }
+.cons-frame .w-form { gap: 7px; margin-bottom: 12px; }
+.cons-frame .w-form input,
+.cons-frame .w-form textarea,
+.cons-frame .w-form select { padding: 8px 10px; font-size: 11.5px; }
+.cons-frame .w-list { max-height: 180px; gap: 7px; }
+.cons-frame .w-item { padding: 8px 10px; }
+.cons-frame .w-top { font-size: 11px; }
+.cons-frame .w-item p { font-size: 10.5px; }
 .cover-card > *:not(.ornate-overlay):not(.border-shimmer),
 .quote-box > *:not(.ornate-overlay):not(.border-shimmer),
 .ev-card > *:not(.ornate-overlay):not(.border-shimmer),
@@ -123,7 +175,7 @@ body.locked { overflow: hidden; height: 100svh; }
   position: relative; z-index: 6;
 }
 .border-shimmer {
-  position: absolute; inset: 0; pointer-events: none; z-index: 1; overflow: hidden;
+  position: absolute; inset: 14% 17% 12% 17%; pointer-events: none; z-index: 1; overflow: hidden; border-radius: 4px;
 }
 .border-shimmer::after {
   content: ""; position: absolute; top: -40%; left: -120%; width: 55%; height: 180%;
