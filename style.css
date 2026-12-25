@@ -125,13 +125,16 @@ body.locked { overflow: hidden; height: 100svh; }
 .gift-wrap.cons-frame::before { background: rgba(9, 29, 23, 0.72); }
 .wishes-card.cons-frame::before { background: rgba(255, 253, 247, 0.96); }
 
-/* Safe padding sesuai bukaan bersih frame-ornate.webp agar 0 teks menyentuh ukiran */
-.cover-card.cons-frame { padding: 78px 66px 70px; }
-.quote-box.cons-frame { padding: 74px 72px 66px; }
-.ev-card.cons-frame { padding: 80px 68px 72px; }
-.stream-card.cons-frame { padding: 84px 72px 72px; }
-.gift-wrap.cons-frame { padding: 74px 70px 66px; }
-.wishes-card.cons-frame { padding: 108px 66px 82px; }
+/* Safe padding lega sesuai bukaan bersih frame-ornate.webp (0 teks menempel lis emas) */
+.cover-card.cons-frame { padding: 82px 76px 74px; }
+.quote-box.cons-frame { padding: 82px 88px 72px; }
+.ev-card.cons-frame { padding: 86px 82px 76px; }
+.stream-card.cons-frame { padding: 90px 86px 76px; }
+.gift-wrap.cons-frame { padding: 82px 84px 72px; }
+/* Khusus RSVP: perbesar sedikit frame-ornate & beri ruang lega atas/samping */
+.wishes-card.cons-frame { padding: 132px 76px 96px; margin-top: 14px; margin-bottom: 14px; }
+.wishes-card.cons-frame .ornate-overlay { inset: -16px -18px; }
+.wishes-card.cons-frame::before { inset: 10% 13% 8% 13%; }
 
 .album-cover-card { padding: 7px; max-width: 294px; border-radius: 10px; background: var(--paper); overflow: hidden; margin: 0 auto; }
 .album-cover-card .album-cover-stage { border-radius: 6px; }
@@ -139,9 +142,9 @@ body.locked { overflow: hidden; height: 100svh; }
 /* Tipografi proporsional di dalam bingkai ukir */
 .cons-frame .eyebrow { font-size: 9px; letter-spacing: 0.22em; margin-bottom: 6px; }
 .cons-frame .serif-title { font-size: 18px; line-height: 1.25; margin-bottom: 8px; }
-.cons-frame .quote-txt { font-size: 14px; line-height: 1.62; margin-bottom: 10px; }
+.cons-frame .quote-txt { font-size: 13px; line-height: 1.6; margin-bottom: 10px; }
 .cons-frame .quote-src { font-size: 10.5px; }
-.cons-frame .lead { font-size: 11px; line-height: 1.55; margin-bottom: 12px; }
+.cons-frame .lead { font-size: 10.6px; line-height: 1.52; margin-bottom: 12px; }
 .cons-frame .stream-meta { font-size: 11.5px; margin-bottom: 2px; }
 .cons-frame .stream-plat { font-size: 10.5px; margin-bottom: 12px; }
 .cons-frame .btn-main,
@@ -151,7 +154,7 @@ body.locked { overflow: hidden; height: 100svh; }
 .cons-frame .ev-my,
 .cons-frame .ev-time,
 .cons-frame .ev-venue,
-.cons-frame .ev-addr { font-size: 11px; line-height: 1.45; }
+.cons-frame .ev-addr { font-size: 10.2px; line-height: 1.45; }
 .cons-frame .ev-card h3 { font-size: 17px; }
 .cons-frame .stat-row { gap: 8px; margin: 8px 0 10px; }
 .cons-frame .stat { padding: 8px 4px; }
