@@ -234,9 +234,9 @@ body.locked { overflow: hidden; height: 100svh; }
   position: absolute; inset: 14% 17% 12% 17%; pointer-events: none; z-index: 1; overflow: hidden; border-radius: 4px;
 }
 .border-shimmer::after {
-  content: ""; position: absolute; top: -40%; left: -120%; width: 55%; height: 180%;
+  content: ""; position: absolute; top: -40%; left: 0; width: 55%; height: 180%;
   background: linear-gradient(105deg, transparent 20%, rgba(236, 208, 132, 0.22) 50%, transparent 80%);
-  transform: rotate(16deg); animation: frameSheen 6.5s ease-in-out infinite;
+  transform: translate3d(-160%,0,0) rotate(16deg); animation: frameSheen 6.5s ease-in-out infinite;
 }
 .cons-photo-anim {
   position: relative;
@@ -282,9 +282,9 @@ body.locked { overflow: hidden; height: 100svh; }
 .btn-outline-sm { padding: 9px 22px; font-size: 10px; background: var(--emerald-dark); color: var(--gold-soft); margin-top: 12px; border: 1px solid var(--gold); }
 .btn-main:active, .btn-gold:active, .btn-outline-sm:active { transform: scale(0.95); }
 .btn-shimmer::after {
-  content: ""; position: absolute; top: 0; left: -120%; width: 60%; height: 100%;
+  content: ""; position: absolute; top: 0; left: 0; width: 60%; height: 100%;
   background: linear-gradient(100deg, transparent, rgba(255,255,255,0.32), transparent);
-  transform: skewX(-20deg); animation: shimmerSweep 5s ease-in-out infinite;
+  transform: translate3d(-180%,0,0) skewX(-20deg); animation: shimmerSweep 5s ease-in-out infinite;
 }
 
 /* ===== OPENING 9-LAYER 2.5D CONSERVATORY HERO ===== */
@@ -298,9 +298,9 @@ body.locked { overflow: hidden; height: 100svh; }
 .z-4 { z-index: 4; } .z-5 { z-index: 5; } .z-6 { z-index: 6; }
 .z-7 { z-index: 7; } .z-8 { z-index: 8; } .z-9 { z-index: 9; }
 
-.layer { position: absolute; inset: -6%; background-size: cover; background-position: center; background-repeat: no-repeat; pointer-events: none; }
-.bg-layer { transform: scale(1.22); opacity: 0.45; transition: transform 3.0s var(--ease) 0.3s, opacity 1.6s ease 0.3s; }
-.hero-stage.play .bg-layer { transform: scale(1); opacity: 1; animation: slowAmbientZoom 26s ease-in-out 3.2s infinite alternate; }
+.layer { position: absolute; inset: -6%; background-size: cover; background-position: center; background-repeat: no-repeat; pointer-events: none; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.bg-layer { transform: translate3d(0,0,0) scale(1.16); opacity: 0.45; transition: transform 2.4s var(--ease) 0.2s, opacity 1.5s ease 0.2s; }
+.hero-stage.play .bg-layer { transform: translate3d(0,0,0) scale(1); opacity: 1; animation: slowAmbientZoom 24s ease-in-out 2.7s infinite; }
 
 /* Layer 2: Sunbeams */
 .layer-sunbeams {
@@ -308,24 +308,24 @@ body.locked { overflow: hidden; height: 100svh; }
   background:
     linear-gradient(118deg, transparent 24%, rgba(255,244,204,0.30) 36%, transparent 48%),
     linear-gradient(132deg, transparent 52%, rgba(236,208,132,0.22) 60%, transparent 72%);
-  opacity: 0; transition: opacity 1.8s ease 1.1s;
+  opacity: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; transition: opacity 1.5s ease 0.9s;
 }
-.hero-stage.play .layer-sunbeams { opacity: 1; animation: beamDrift 12s ease-in-out infinite alternate; }
+.hero-stage.play .layer-sunbeams { opacity: 0.9; animation: beamDrift 14s ease-in-out 2.5s infinite; }
 
 /* Layer 3: Trees */
-.trees-layer { transform: scale(1.12); opacity: 0; transition: transform 2.4s var(--ease) 0.8s, opacity 1.4s ease 0.8s; }
-.hero-stage.play .trees-layer { opacity: 0.88; transform: scale(1); animation: swayTiny 11s ease-in-out 3.4s infinite alternate; }
+.trees-layer { transform: translate3d(0,0,0) scale(1.09); opacity: 0; transition: transform 2.0s var(--ease) 0.6s, opacity 1.3s ease 0.6s; }
+.hero-stage.play .trees-layer { opacity: 0.88; transform: translate3d(0,0,0) scale(1); animation: swayTiny 12s ease-in-out 2.7s infinite; }
 
 /* Layer 4: Mist */
-.mist { position: absolute; bottom: -10%; left: -24%; width: 148%; height: 42%; background: radial-gradient(ellipse, rgba(255,252,244,0.52) 0%, transparent 68%); animation: mistMove 18s ease-in-out infinite alternate; pointer-events: none; }
+.mist { backface-visibility: hidden; -webkit-backface-visibility: hidden; position: absolute; bottom: -10%; left: -24%; width: 148%; height: 42%; background: radial-gradient(ellipse, rgba(255,252,244,0.52) 0%, transparent 68%); animation: mistMove 18s ease-in-out infinite alternate; pointer-events: none; }
 
 /* Layer 5: Midground Victorian Gold Arch */
-.mid-layer { background-position: center bottom; transform: scale(1.16) translateY(16px); opacity: 0; transition: transform 2.3s var(--ease) 1.2s, opacity 1.3s ease 1.2s; }
-.hero-stage.play .mid-layer { opacity: 0.96; transform: scale(1) translateY(0); }
+.mid-layer { background-position: center bottom; transform: translate3d(0,16px,0) scale(1.12); opacity: 0; transition: transform 2.0s var(--ease) 0.9s, opacity 1.2s ease 0.9s; }
+.hero-stage.play .mid-layer { opacity: 0.96; transform: translate3d(0,0,0) scale(1); }
 
 /* Layer 6: Hanging Wisteria & Lanterns */
-.hanging-layer { background-position: center top; background-size: 100% auto; transform: translateY(-28%); opacity: 0; transform-origin: top center; transition: transform 2.0s var(--ease) 1.5s, opacity 1.2s ease 1.5s; }
-.hero-stage.play .hanging-layer { opacity: 0.96; transform: translateY(0); animation: hangSway 8.5s ease-in-out 3.6s infinite alternate; }
+.hanging-layer { background-position: center top; background-size: 100% auto; transform: translate3d(0,-24%,0); opacity: 0; transform-origin: top center; transition: transform 1.8s var(--ease) 1.2s, opacity 1.2s ease 1.2s; }
+.hero-stage.play .hanging-layer { opacity: 0.96; transform: translate3d(0,0,0); animation: hangSway 9.5s ease-in-out 3.1s infinite; }
 
 /* Layer 7: Bingkai Kubah Ukir Emas Transparan (hero-arch.webp) — Smooth 60fps Bebas Kedat-Kedut */
 .hero-card {
@@ -349,9 +349,9 @@ body.locked { overflow: hidden; height: 100svh; }
   border-radius: 120px 120px 4px 4px;
 }
 .hero-frame-sheen::after {
-  content: ""; position: absolute; top: -30%; left: -120%; width: 48%; height: 160%;
+  content: ""; position: absolute; top: -30%; left: 0; width: 48%; height: 160%;
   background: linear-gradient(105deg, transparent, rgba(240,223,174,0.22), transparent);
-  transform: rotate(18deg);
+  transform: translate3d(-160%,0,0) rotate(18deg);
   animation: frameSheen 8s ease-in-out 3.4s infinite;
 }
 .hero-card-content {
@@ -368,10 +368,10 @@ body.locked { overflow: hidden; height: 100svh; }
 .scroll-pill span { width: 3px; height: 6px; background: var(--emerald); border-radius: 99px; animation: scrollDot 1.8s ease-in-out infinite; }
 
 /* Layer 8: Foreground Roses */
-.fg-left-layer { background-position: left bottom; background-size: 72% auto; transform: translateX(-34%) translateY(20px); opacity: 0; transform-origin: left bottom; transition: transform 2.1s var(--ease) 1.7s, opacity 1.2s ease 1.7s; }
-.fg-right-layer { background-position: right bottom; background-size: 72% auto; transform: translateX(34%) translateY(20px); opacity: 0; transform-origin: right bottom; transition: transform 2.1s var(--ease) 1.7s, opacity 1.2s ease 1.7s; }
-.hero-stage.play .fg-left-layer { opacity: 1; transform: translateX(0) translateY(0); animation: swayL 8s ease-in-out 3.8s infinite alternate; }
-.hero-stage.play .fg-right-layer { opacity: 1; transform: translateX(0) translateY(0); animation: swayR 8.6s ease-in-out 3.8s infinite alternate; }
+.fg-left-layer { background-position: left bottom; background-size: 72% auto; transform: translate3d(-28%,18px,0); opacity: 0; transform-origin: left bottom; transition: transform 1.8s var(--ease) 1.3s, opacity 1.1s ease 1.3s; }
+.fg-right-layer { background-position: right bottom; background-size: 72% auto; transform: translate3d(28%,18px,0); opacity: 0; transform-origin: right bottom; transition: transform 1.8s var(--ease) 1.3s, opacity 1.1s ease 1.3s; }
+.hero-stage.play .fg-left-layer { opacity: 1; transform: translate3d(0,0,0); animation: swayL 9s ease-in-out 3.2s infinite; }
+.hero-stage.play .fg-right-layer { opacity: 1; transform: translate3d(0,0,0); animation: swayR 9.6s ease-in-out 3.2s infinite; }
 
 /* Layer 9: Wildlife (Gold Motes, Butterflies, Petals) */
 .wildlife { position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity 1.2s ease 2.4s; }
@@ -651,20 +651,20 @@ body.locked { overflow: hidden; height: 100svh; }
 .hero-stage.offscreen .layer, .hero-stage.offscreen .layer-sunbeams, .hero-stage.offscreen .mist, .hero-stage.offscreen .wildlife *, .hero-stage.offscreen .hero-frame-sheen, .hero-stage.offscreen .btn-shimmer::after { animation-play-state: paused !important; }
 
 @keyframes coverEnter { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
-@keyframes slowAmbientZoom { from { transform: scale(1); } to { transform: scale(1.07); } }
-@keyframes swayTiny { from { transform: scale(1) translateX(-1%); } to { transform: scale(1.02) translateX(1%); } }
-@keyframes swayL { from { transform: rotate(-1.8deg); } to { transform: rotate(1.8deg); } }
-@keyframes swayR { from { transform: rotate(1.8deg); } to { transform: rotate(-1.8deg); } }
-@keyframes hangSway { from { transform: rotate(-0.8deg) translateY(0); } to { transform: rotate(0.8deg) translateY(4px); } }
-@keyframes mistMove { from { transform: translateX(-8%); } to { transform: translateX(8%); } }
-@keyframes beamDrift { from { opacity: 0.55; transform: translateX(-3%); } to { opacity: 0.95; transform: translateX(3%); } }
+@keyframes slowAmbientZoom { 0%, 100% { transform: translate3d(0,0,0) scale(1); } 50% { transform: translate3d(0,0,0) scale(1.055); } }
+@keyframes swayTiny { 0%, 100% { transform: translate3d(0,0,0) scale(1); } 25% { transform: translate3d(-0.8%,0,0) scale(1.01); } 75% { transform: translate3d(0.8%,0,0) scale(1.015); } }
+@keyframes swayL { 0%, 100% { transform: translate3d(0,0,0) rotate(0deg); } 50% { transform: translate3d(0,0,0) rotate(1.8deg); } }
+@keyframes swayR { 0%, 100% { transform: translate3d(0,0,0) rotate(0deg); } 50% { transform: translate3d(0,0,0) rotate(-1.8deg); } }
+@keyframes hangSway { 0%, 100% { transform: translate3d(0,0,0) rotate(0deg); } 25% { transform: translate3d(0,2px,0) rotate(-0.7deg); } 75% { transform: translate3d(0,3px,0) rotate(0.7deg); } }
+@keyframes mistMove { 0%, 100% { transform: translate3d(0,0,0); } 50% { transform: translate3d(8%,0,0); } }
+@keyframes beamDrift { 0%, 100% { opacity: 0.9; transform: translate3d(0,0,0); } 50% { opacity: 0.55; transform: translate3d(3%,0,0); } }
 @keyframes moteDrift { 0%,100% { transform: translate(0,0) scale(0.75); opacity: 0.2; } 45% { transform: translate(10px,-26px) scale(1.15); opacity: 0.95; } 75% { transform: translate(-8px,-44px) scale(0.85); opacity: 0.4; } }
 @keyframes bfFly { 0% { transform: translateX(0) translateY(0); opacity: 0; } 12% { opacity: 0.9; } 50% { transform: translateX(240px) translateY(-22px); } 88% { opacity: 0.9; } 100% { transform: translateX(520px) translateY(6px); opacity: 0; } }
 @keyframes petalFloat { 0%,100% { transform: translateY(0) rotate(0deg); opacity: 0.25; } 50% { transform: translateY(-54px) rotate(40deg); opacity: 0.85; } }
-@keyframes frameSheen { 0%, 62% { left: -120%; } 100% { left: 165%; } }
+@keyframes frameSheen { 0%, 62% { transform: translate3d(-160%,0,0) rotate(18deg); } 100% { transform: translate3d(320%,0,0) rotate(18deg); } }
 @keyframes borderPulseGold { from { border-color: #c9a24b; } to { border-color: #f0d78e; } }
 @keyframes borderPulseSoft { from { border-color: rgba(201,162,75,0.45); } to { border-color: rgba(236,208,132,0.92); } }
-@keyframes shimmerSweep { 0%, 64% { left: -120%; } 100% { left: 160%; } }
+@keyframes shimmerSweep { 0%, 64% { transform: translate3d(-180%,0,0) skewX(-20deg); } 100% { transform: translate3d(300%,0,0) skewX(-20deg); } }
 @keyframes scrollDot { 0% { transform: translateY(0); opacity: 1; } 100% { transform: translateY(10px); opacity: 0; } }
 @keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
 
