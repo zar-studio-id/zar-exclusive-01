@@ -66,7 +66,10 @@ window.EXCLUSIVE_CONFIG = {
     fgRight: "assets/fg-right.webp",
     frameOrnate: "assets/frame-ornate.webp",
     seamGarland: "assets/seam-garland.webp",
-    frameOval: "assets/frame-oval.webp"
+    frameOval: "assets/frame-oval.webp",
+    heroArch: "assets/hero-arch.webp",
+    dove: "assets/dove.webp",
+    butterfly: "assets/butterfly.webp"
   },
 
   events: [

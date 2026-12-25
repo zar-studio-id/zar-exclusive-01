@@ -327,39 +327,50 @@ body.locked { overflow: hidden; height: 100svh; }
 .hanging-layer { background-position: center top; background-size: 100% auto; transform: translateY(-28%); opacity: 0; transform-origin: top center; transition: transform 2.0s var(--ease) 1.5s, opacity 1.2s ease 1.5s; }
 .hero-stage.play .hanging-layer { opacity: 0.96; transform: translateY(0); animation: hangSway 8.5s ease-in-out 3.6s infinite alternate; }
 
-/* Layer 7: Bingkai Teks Transparan 2.5D Bermotif Kubah Kaca */
+/* Layer 7: Bingkai Kubah Ukir Emas Transparan (hero-arch.webp) + Animasi Ular Menyambung */
 .hero-card {
-  position: relative; width: 82%; max-width: 332px; min-height: 416px;
-  padding: 88px 24px 44px; display: flex; align-items: center; justify-content: center; text-align: center;
-  background: radial-gradient(ellipse at 50% 56%, rgba(255,253,247,0.78) 0%, rgba(255,253,247,0.38) 60%, rgba(255,253,247,0.06) 88%);
-  opacity: 0; transform: translateY(20px) scale(0.92);
-  transition: opacity 1.3s ease 2.1s, transform 1.5s var(--ease) 2.1s;
-  overflow: hidden;
+  position: relative; width: 92%; max-width: 358px; min-height: 478px;
+  padding: 138px 66px 76px; display: flex; align-items: center; justify-content: center; text-align: center;
+  background: radial-gradient(ellipse at 50% 56%, rgba(255,253,247,0.82) 0%, rgba(255,253,247,0.44) 52%, rgba(255,253,247,0.0) 76%);
+  opacity: 0; transform: translateY(18px) scale(0.94);
+  transition: opacity 0.9s ease 1.9s, transform 1.2s var(--ease) 1.9s;
+  overflow: visible;
 }
-.hero-dome-svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
-.dome-path { fill: none; stroke: #b88e36; stroke-linecap: round; stroke-dasharray: 1500; stroke-dashoffset: 1500; transition: stroke-dashoffset 2.2s var(--ease) 2.3s; }
-.dome-path.outer { stroke-width: 2.5; }
-.dome-path.inner { stroke-width: 1.1; stroke: #e3c472; transition-delay: 2.6s; }
-.dome-lattice { fill: none; stroke: #c9a24b; stroke-width: 1.2; stroke-opacity: 0.72; stroke-dasharray: 700; stroke-dashoffset: 700; transition: stroke-dashoffset 2.0s var(--ease) 2.9s; }
-.dome-beads { fill: none; stroke: #ecd084; stroke-width: 3; stroke-linecap: round; stroke-dasharray: 1 10; opacity: 0; transition: opacity 1.0s ease 3.6s; }
-.dome-crest { fill: var(--emerald); stroke: #ecd084; stroke-width: 1.4; opacity: 0; transition: opacity 0.8s ease 3.4s; }
-.dome-dot { fill: #fffdf0; opacity: 0; transition: opacity 0.8s ease 3.6s; }
-.dome-corner { fill: none; stroke: var(--emerald); stroke-width: 1.6; opacity: 0; transition: opacity 0.9s ease 3.6s; }
-
+.hero-arch-svg {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  pointer-events: none; z-index: 2; overflow: visible;
+}
+/* Stroke putih tebal di dalam <mask> yang menggambar membuka gambar PNG asli seperti ular menyambung */
+.arch-mask-stroke {
+  fill: none; stroke: #ffffff; stroke-width: 96; stroke-linecap: round; stroke-linejoin: round;
+  stroke-dasharray: 1460; stroke-dashoffset: 1460;
+  transition: stroke-dashoffset 2.6s var(--ease) 2.15s;
+}
+/* Kilau garis emas tipis pemandu di tepi animasi ular lalu memudar halus */
+.arch-snake-glow {
+  fill: none; stroke: #f5d87e; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round;
+  stroke-dasharray: 140 1460; stroke-dashoffset: 140; opacity: 0;
+}
 .hero-frame-sheen {
-  position: absolute; top: -30%; left: -120%; width: 50%; height: 160%; pointer-events: none;
-  background: linear-gradient(105deg, transparent, rgba(236,208,132,0.28), transparent);
-  transform: rotate(18deg); animation: frameSheen 7s ease-in-out 4.0s infinite;
+  position: absolute; inset: 16% 18% 12% 18%; pointer-events: none; z-index: 1; overflow: hidden;
+  border-radius: 120px 120px 4px 4px;
 }
-.hero-card-content { position: relative; z-index: 2; width: 100%; text-shadow: 0 1px 12px rgba(255,253,247,0.95); }
+.hero-frame-sheen::after {
+  content: ""; position: absolute; top: -30%; left: -120%; width: 52%; height: 160%;
+  background: linear-gradient(105deg, transparent, rgba(236,208,132,0.28), transparent);
+  transform: rotate(18deg); animation: frameSheen 7.2s ease-in-out 4.5s infinite;
+}
+.hero-card-content { position: relative; z-index: 4; width: 100%; text-shadow: 0 1px 12px rgba(255,253,247,0.95); }
 .hero-card-content .btn-outline-sm { text-shadow: none; }
 .hero-stage.play .hero-card { opacity: 1; transform: translateY(0) scale(1); }
-.hero-stage.play .dome-path,
-.hero-stage.play .dome-lattice { stroke-dashoffset: 0; }
-.hero-stage.play .dome-beads,
-.hero-stage.play .dome-crest,
-.hero-stage.play .dome-dot,
-.hero-stage.play .dome-corner { opacity: 0.96; }
+.hero-stage.play .arch-mask-stroke { stroke-dashoffset: 0; }
+.hero-stage.play .arch-snake-glow { animation: archSnakeLead 2.6s var(--ease) 2.15s forwards; }
+@keyframes archSnakeLead {
+  0% { stroke-dashoffset: 140; opacity: 0; }
+  12% { opacity: 0.95; }
+  84% { opacity: 0.85; }
+  100% { stroke-dashoffset: -1460; opacity: 0; }
+}
 
 .hero-names { font-family: var(--display); font-size: 24px; line-height: 1.25; color: var(--emerald-dark); }
 .hero-date { margin-top: 10px; font-size: 12px; letter-spacing: 0.28em; color: var(--muted); font-weight: 600; }
@@ -387,13 +398,20 @@ body.locked { overflow: hidden; height: 100svh; }
 .bm1 { left: 10%; top: 24%; } .bm2 { right: 12%; bottom: 22%; animation-delay: 2.4s; } .bm3 { left: 78%; top: 18%; animation-delay: 3.8s; }
 
 .butterfly {
-  position: absolute; width: 12px; height: 10px;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 20'%3E%3Cpath d='M12,10 C6,1 0,3 2,11 C4,16 9,15 12,10 Z M12,10 C18,1 24,3 22,11 C20,16 15,15 12,10 Z' fill='%23fffdf5' stroke='%23c9a24b' stroke-width='1.1'/%3E%3C/svg%3E");
-  background-size: contain; background-repeat: no-repeat;
-  animation: bfFly 14s linear infinite;
+  position: absolute; width: 30px; height: 28px; pointer-events: none;
+  will-change: transform, opacity;
+  animation: bfFlight3D 14s ease-in-out infinite;
 }
-.bf1 { top: 26%; left: -24px; }
-.bf2 { top: 38%; left: -60px; transform: scale(0.8); animation-delay: 5.5s; }
+.bf-wing {
+  display: block; width: 100%; height: 100%;
+  background-size: contain; background-position: center; background-repeat: no-repeat;
+  transform-origin: center center;
+  will-change: transform;
+  animation: bfFlutter 0.48s ease-in-out infinite alternate;
+}
+.bf1 { top: 24%; left: -40px; }
+.bf2 { top: 40%; left: -72px; animation-duration: 16.5s; animation-delay: 5.2s; }
+.bf2 .bf-wing { width: 82%; height: 82%; animation-duration: 0.42s; }
 
 .petal { position: absolute; width: 8px; height: 11px; border-radius: 100% 0 100% 0; background: rgba(255,252,244,0.88); animation: petalFloat 11s ease-in-out infinite; }
 .cp1 { left: 14%; bottom: 18%; } .cp2 { right: 18%; bottom: 16%; animation-delay: 2.8s; }
@@ -669,24 +687,62 @@ body.locked { overflow: hidden; height: 100svh; }
   animation: seamSway 9s ease-in-out infinite alternate;
 }
 
-/* ===== BURUNG MERPATI PUTIH & KUPU-KUPU TAMBAHAN ===== */
+/* ===== BURUNG MERPATI PUTIH 3D & KUPU-KUPU EMAS 3D (RINGAN GPU-ONLY) ===== */
 .dove {
-  position: absolute; width: 22px; height: 16px;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 22'%3E%3Cpath d='M2,12 C8,5 13,5 16,11 C19,5 24,5 30,12 C25,10 21,11 16,16 C11,11 7,10 2,12 Z' fill='%23fffdf5' stroke='%23c9a24b' stroke-width='0.9'/%3E%3C/svg%3E");
-  background-size: contain; background-repeat: no-repeat;
-  animation: doveGlide 16s linear infinite;
+  position: absolute; width: 58px; height: 58px; pointer-events: none;
+  will-change: transform, opacity;
+  animation: doveFlight3D 15.5s ease-in-out infinite;
 }
-.dv1 { top: 18%; left: -36px; }
-.dv2 { top: 29%; left: -90px; transform: scale(0.76); animation-delay: 6.5s; }
-.dv-b1 { top: 14%; left: -36px; animation-duration: 19s; opacity: 0.72; }
-.dv-b2 { top: 24%; left: -60px; animation-duration: 21s; animation-delay: 4s; transform: scale(0.8); opacity: 0.65; }
-.bf3 { top: 48%; left: -40px; transform: scale(0.75); animation-delay: 9s; }
-.bf-b1 { top: 36%; left: -28px; animation-duration: 17s; animation-delay: 2s; }
-.bf-b2 { top: 44%; left: -40px; animation-duration: 18s; animation-delay: 5s; transform: scale(0.82); }
+.dove-wing {
+  display: block; width: 100%; height: 100%;
+  background-size: contain; background-position: center; background-repeat: no-repeat;
+  transform-origin: 48% 54%;
+  will-change: transform;
+  animation: doveFlap 0.92s ease-in-out infinite alternate;
+}
+.dv1 { top: 14%; left: -70px; }
+.dv2 { top: 26%; left: -110px; animation-duration: 18.5s; animation-delay: 6.2s; }
+.dv2 .dove-wing { width: 78%; height: 78%; animation-duration: 1.05s; }
+.dv-b1 { top: 12%; left: -70px; animation-duration: 20s; opacity: 0.85; }
+.dv-b1 .dove-wing { width: 80%; height: 80%; }
+.dv-b2 { top: 22%; left: -90px; animation-duration: 22s; animation-delay: 4s; opacity: 0.78; }
+.dv-b2 .dove-wing { width: 72%; height: 72%; animation-duration: 1.1s; }
+.bf3 { top: 56%; left: -46px; animation-duration: 15.5s; animation-delay: 8.8s; }
+.bf3 .bf-wing { width: 74%; height: 74%; animation-duration: 0.39s; }
+.bf-b1 { top: 34%; left: -40px; animation-duration: 17.5s; animation-delay: 2s; }
+.bf-b1 .bf-wing { width: 84%; height: 84%; }
+.bf-b2 { top: 48%; left: -54px; animation-duration: 19s; animation-delay: 5.5s; }
+.bf-b2 .bf-wing { width: 76%; height: 76%; animation-duration: 0.44s; }
 
 @keyframes frameGlow { from { opacity: 0.90; } to { opacity: 1; } }
 @keyframes seamSway { from { transform: rotate(-0.9deg) translateY(0); } to { transform: rotate(0.9deg) translateY(5px); } }
-@keyframes doveGlide { 0% { transform: translateX(0) translateY(0); opacity: 0; } 10% { opacity: 0.92; } 50% { transform: translateX(250px) translateY(-18px); } 90% { opacity: 0.92; } 100% { transform: translateX(520px) translateY(-4px); opacity: 0; } }
+/* Gerak terbang 3D merpati: meluncur melengkung + perspektif dekat-jauh + kepakan sayap lembut */
+@keyframes doveFlight3D {
+  0%   { transform: translate3d(0, 12px, 0) scale(0.68) rotate(-4deg); opacity: 0; }
+  10%  { opacity: 0.96; }
+  35%  { transform: translate3d(170px, -28px, 0) scale(0.98) rotate(3deg); opacity: 1; }
+  65%  { transform: translate3d(340px, -8px, 0) scale(1.06) rotate(-2deg); opacity: 0.96; }
+  90%  { opacity: 0.9; }
+  100% { transform: translate3d(520px, -36px, 0) scale(0.76) rotate(4deg); opacity: 0; }
+}
+@keyframes doveFlap {
+  0%   { transform: scaleY(0.78) scaleX(1.05) rotate(-4deg); }
+  100% { transform: scaleY(1.08) scaleX(0.96) rotate(3deg); }
+}
+/* Gerak terbang 3D kupu-kupu: berkelok organik + kepakan cepat halus */
+@keyframes bfFlight3D {
+  0%   { transform: translate3d(0, 0, 0) scale(0.72) rotate(-14deg); opacity: 0; }
+  10%  { opacity: 0.95; }
+  28%  { transform: translate3d(135px, -34px, 0) scale(1.04) rotate(12deg); }
+  52%  { transform: translate3d(265px, 14px, 0) scale(0.86) rotate(-10deg); }
+  78%  { transform: translate3d(395px, -26px, 0) scale(1.08) rotate(15deg); }
+  92%  { opacity: 0.92; }
+  100% { transform: translate3d(510px, -6px, 0) scale(0.78) rotate(-8deg); opacity: 0; }
+}
+@keyframes bfFlutter {
+  0%   { transform: scaleX(0.28) scaleY(1.06) rotate(-6deg); }
+  100% { transform: scaleX(1.0) scaleY(0.96) rotate(5deg); }
+}
 
 /* ===== BINGKAI OVAL UKIR EMAS MEWAH (MEMPELAI, PENUTUP & COVER) ===== */
 .royal-oval {
@@ -709,3 +765,5 @@ body.locked { overflow: hidden; height: 100svh; }
 }
 .couple-block { padding: 14px 0; }
 .band { padding: 70px 18px; }
+
+.band:not(.is-visible) .dove-wing, .band:not(.is-visible) .bf-wing { animation-play-state: paused !important; }

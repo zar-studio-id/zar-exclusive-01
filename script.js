@@ -80,6 +80,7 @@
   if (L.hanging) $("hangingLayer").style.backgroundImage = `url('${L.hanging}')`;
   if (L.fgLeft) $("fgLeftLayer").style.backgroundImage = `url('${L.fgLeft}')`;
   if (L.fgRight) $("fgRightLayer").style.backgroundImage = `url('${L.fgRight}')`;
+  if (L.heroArch && $("heroArchImg")) $("heroArchImg").setAttribute("href", L.heroArch);
 
   // Recycle layer animasi & bingkai ukir ke semua halaman (termasuk kartu dinamis)
   function applyLayers() {

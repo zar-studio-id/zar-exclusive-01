@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css?v=5" />
+  <link rel="stylesheet" href="style.css?v=6" />
 </head>
 <body class="locked">
   <div class="shell">
@@ -78,20 +78,17 @@
 
         <!-- Layer 7: Bingkai Teks Transparan 2.5D Bermotif Kubah Kaca Conservatory -->
         <div class="hero-card z-7" id="heroCard">
-          <svg class="hero-dome-svg" viewBox="0 0 320 440" preserveAspectRatio="none" aria-hidden="true">
-            <!-- Kubah luar bergaris emas -->
-            <path class="dome-path outer" d="M24,412 L24,158 C24,78 86,26 160,26 C234,26 296,78 296,158 L296,412 L276,412 L276,422 L44,422 L44,412 Z" />
-            <!-- Kisi kaca konservatori melengkung (animasi 2.5D) -->
-            <path class="dome-lattice" d="M160,26 L160,158 M92,48 C118,92 126,126 126,158 M228,48 C202,92 194,126 194,158 M34,116 Q160,84 286,116 M24,158 L296,158" />
-            <!-- Garis bingkai dalam halus -->
-            <path class="dome-path inner" d="M36,404 L36,166 C36,92 92,40 160,40 C228,40 284,92 284,166 L284,404 Z" />
-            <!-- Untaian manik emas animasi -->
-            <path class="dome-beads" d="M30,408 L30,162 C30,85 89,33 160,33 C231,33 290,85 290,162 L290,408 Z" />
-            <!-- Mahkota berlian atas -->
-            <polygon class="dome-crest" points="160,12 169,24 160,36 151,24" />
-            <circle class="dome-dot" cx="160" cy="24" r="2.8" />
-            <!-- Ornamen sudut bawah -->
-            <path class="dome-corner" d="M24,378 L46,378 L46,412 M296,378 L274,378 L274,412" />
+          <svg class="hero-arch-svg" viewBox="0 0 360 480" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+            <defs>
+              <!-- Mask "ular menyambung": gambar layer PNG hero-arch terbuka mengikuti jalur kubah -->
+              <mask id="heroArchMask" maskUnits="userSpaceOnUse">
+                <path class="arch-mask-stroke" d="M180,452 L34,452 L34,195 C34,92 98,32 180,32 C262,32 326,92 326,195 L326,452 L180,452" />
+              </mask>
+            </defs>
+            <!-- Layer gambar PNG transparan asli yang terbuka dengan animasi ular -->
+            <image id="heroArchImg" href="assets/hero-arch.webp" x="0" y="0" width="360" height="480" preserveAspectRatio="xMidYMid meet" mask="url(#heroArchMask)" />
+            <!-- Garis cahaya emas tipis yang memimpin ujung animasi ular lalu memudar halus -->
+            <path class="arch-snake-glow" d="M180,452 L34,452 L34,195 C34,92 98,32 180,32 C262,32 326,92 326,195 L326,452 L180,452" />
           </svg>
           <span class="hero-frame-sheen" aria-hidden="true"></span>
           <div class="hero-card-content">
@@ -114,11 +111,11 @@
 
         <!-- Layer 9: Partikel Cahaya Emas, Kupu-kupu & Kelopak Melayang -->
         <div class="wildlife z-9" aria-hidden="true">
-          <i class="dove dv1"></i>
-          <i class="dove dv2"></i>
-          <i class="butterfly bf1"></i>
-          <i class="butterfly bf2"></i>
-          <i class="butterfly bf3"></i>
+          <i class="dove dv1"><span class="dove-wing" data-layer="dove"></span></i>
+          <i class="dove dv2"><span class="dove-wing" data-layer="dove"></span></i>
+          <i class="butterfly bf1"><span class="bf-wing" data-layer="butterfly"></span></i>
+          <i class="butterfly bf2"><span class="bf-wing" data-layer="butterfly"></span></i>
+          <i class="butterfly bf3"><span class="bf-wing" data-layer="butterfly"></span></i>
           <i class="mote m1"></i>
           <i class="mote m2"></i>
           <i class="mote m3"></i>
@@ -136,7 +133,7 @@
 <section class="band band-dark" id="quoteSection">
         <div class="band-shadow" data-layer="background" aria-hidden="true"></div>
         <div class="band-hanging" data-layer="hanging" aria-hidden="true"></div>
-        <div class="band-fx" aria-hidden="true"><i class="dove dv-b1"></i><i class="butterfly bf-b1"></i><i class="mote bm1"></i><i class="mote bm2"></i><b class="petal bp1"></b></div>
+        <div class="band-fx" aria-hidden="true"><i class="dove dv-b1"><span class="dove-wing" data-layer="dove"></span></i><i class="butterfly bf-b1"><span class="bf-wing" data-layer="butterfly"></span></i><i class="mote bm1"></i><i class="mote bm2"></i><b class="petal bp1"></b></div>
         <div class="band-inner cons-frame border-anim quote-box anim reveal-rise">
         <span class="ornate-overlay" data-layer="frameOrnate" aria-hidden="true"></span>
           <span class="border-shimmer" aria-hidden="true"></span>
@@ -205,7 +202,7 @@
         <div class="band-shadow" data-layer="background" aria-hidden="true"></div>
         <div class="band-deco band-deco-bl" data-layer="fgLeft" aria-hidden="true"></div>
         <div class="band-deco band-deco-br" data-layer="fgRight" aria-hidden="true"></div>
-        <div class="band-fx" aria-hidden="true"><i class="dove dv-b2"></i><i class="butterfly bf-b2"></i><i class="mote bm2"></i><b class="petal bp1"></b></div>
+        <div class="band-fx" aria-hidden="true"><i class="dove dv-b2"><span class="dove-wing" data-layer="dove"></span></i><i class="butterfly bf-b2"><span class="bf-wing" data-layer="butterfly"></span></i><i class="mote bm2"></i><b class="petal bp1"></b></div>
         <div class="events-stack band-inner" id="eventsStack"></div>
       </section>
 
@@ -246,7 +243,7 @@
       <section class="band band-dark" id="gallerySection">
         <div class="band-shadow" data-layer="background" aria-hidden="true"></div>
         <div class="band-hanging" data-layer="hanging" aria-hidden="true"></div>
-        <div class="band-fx" aria-hidden="true"><i class="dove dv-b1"></i><i class="butterfly bf-b1"></i><i class="mote bm1"></i><b class="petal bp1"></b></div>
+        <div class="band-fx" aria-hidden="true"><i class="dove dv-b1"><span class="dove-wing" data-layer="dove"></span></i><i class="butterfly bf-b1"><span class="bf-wing" data-layer="butterfly"></span></i><i class="mote bm1"></i><b class="petal bp1"></b></div>
         <div class="band-inner">
           <p class="eyebrow light anim reveal-rise">MOMEN ABADI</p>
           <h2 class="serif-title light anim reveal-rise d1">Our Gallery</h2>
@@ -326,7 +323,7 @@
         <div class="band-hanging" data-layer="hanging" aria-hidden="true"></div>
         <div class="band-deco band-deco-bl" data-layer="fgLeft" aria-hidden="true"></div>
         <div class="band-deco band-deco-br" data-layer="fgRight" aria-hidden="true"></div>
-        <div class="band-fx" aria-hidden="true"><i class="dove dv-b1"></i><i class="butterfly bf-b1"></i><i class="mote bm1"></i><b class="petal bp1"></b></div>
+        <div class="band-fx" aria-hidden="true"><i class="dove dv-b1"><span class="dove-wing" data-layer="dove"></span></i><i class="butterfly bf-b1"><span class="bf-wing" data-layer="butterfly"></span></i><i class="mote bm1"></i><b class="petal bp1"></b></div>
         <div class="band-inner">
           <div class="arch-closing-photo royal-oval anim reveal-zoom">
             <img id="closingPhoto" src="" alt="Foto Penutup" loading="lazy" />
@@ -395,7 +392,7 @@
     <div class="toast" id="toast">Tersalin</div>
   </div>
 
-  <script src="config.js?v=4"></script>
-  <script src="script.js?v=4"></script>
+  <script src="config.js?v=6"></script>
+  <script src="script.js?v=6"></script>
 </body>
 </html>
