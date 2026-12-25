@@ -259,6 +259,7 @@
   $("heroSaveBtn").addEventListener("click", () => $("saveDateSection").scrollIntoView({ behavior: "smooth" }));
 
   // Menu Navigasi Halaman
+  const bottomNav = $("bottomNav");
   const menuBtn = $("menuBtn");
   const navOverlay = $("navOverlay");
   menuBtn.addEventListener("click", () => navOverlay.classList.add("open"));
@@ -301,33 +302,61 @@
     // Double rAF memastikan animasi ular hero-arch & objek 3D mulai mulus di Chrome Android
     requestAnimationFrame(() => requestAnimationFrame(() => $("heroStage").classList.add("play")));
     musicBtn.classList.add("visible");
-    menuBtn.classList.add("visible");
+    if (bottomNav) bottomNav.classList.add("visible");
     window.scrollTo({ top: 0, behavior: "instant" });
     playMusic();
   });
 
-  // Parallax Scroll halus 9-layer hero
-  const heroWraps = Array.from(document.querySelectorAll("#heroStage .parallax-wrap"));
+  // Parallax Scroll ringan (cache depth & tinggi layar supaya 0 layout thrashing di HP)
+  const heroWraps = Array.from(document.querySelectorAll("#heroStage .parallax-wrap")).map((el) => ({
+    el,
+    d: parseFloat(el.dataset.depth || "0.2")
+  }));
+  let heroH = window.innerHeight;
+  window.addEventListener("resize", () => { heroH = window.innerHeight; }, { passive: true });
   let tick = false;
+  let lastY = -1;
   window.addEventListener("scroll", () => {
     if (tick) return;
     tick = true;
     requestAnimationFrame(() => {
       const y = window.scrollY;
-      if (y < window.innerHeight * 1.2) {
-        heroWraps.forEach((el) => {
-          const d = parseFloat(el.dataset.depth || "0.2");
-          el.style.transform = `translate3d(0, ${y * d}px, 0)`;
-        });
+      if (y !== lastY && y <= heroH * 1.1) {
+        lastY = y;
+        for (let i = 0; i < heroWraps.length; i++) {
+          const item = heroWraps[i];
+          item.el.style.transform = `translate3d(0, ${(y * item.d).toFixed(1)}px, 0)`;
+        }
       }
       tick = false;
     });
   }, { passive: true });
 
+
+  // Sorot tab aktif otomatis di navigasi bawah panjang
+  const bnLinks = Array.from(document.querySelectorAll(".bottom-nav .bn-item[data-sec]"));
+  if (bnLinks.length) {
+    const navIO = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((en) => {
+          if (en.isIntersecting) {
+            const id = en.target.id;
+            bnLinks.forEach((a) => a.classList.toggle("active", a.dataset.sec === id));
+          }
+        });
+      },
+      { threshold: 0.25 }
+    );
+    bnLinks.forEach((a) => {
+      const target = document.getElementById(a.dataset.sec);
+      if (target) navIO.observe(target);
+    });
+  }
+
   // Strict Offscreen Animation Pause (60fps Android)
   const bandIO = new IntersectionObserver(
     (entries) => entries.forEach((en) => en.target.classList.toggle("is-visible", en.isIntersecting)),
-    { threshold: 0.01, rootMargin: "100px 0px" }
+    { threshold: 0.01, rootMargin: "0px" }
   );
   document.querySelectorAll(".band").forEach((b) => bandIO.observe(b));
 
