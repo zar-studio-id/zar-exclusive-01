@@ -57,11 +57,14 @@
   if (L.fgLeft) $("fgLeftLayer").style.backgroundImage = `url('${L.fgLeft}')`;
   if (L.fgRight) $("fgRightLayer").style.backgroundImage = `url('${L.fgRight}')`;
 
-  // Recycle layer animasi ke semua halaman
-  document.querySelectorAll("[data-layer]").forEach((el) => {
-    const url = L[el.dataset.layer];
-    if (url) el.style.backgroundImage = `url('${url}')`;
-  });
+  // Recycle layer animasi & bingkai ukir ke semua halaman (termasuk kartu dinamis)
+  function applyLayers() {
+    document.querySelectorAll("[data-layer]").forEach((el) => {
+      const url = L[el.dataset.layer];
+      if (url) el.style.backgroundImage = `url('${url}')`;
+    });
+  }
+  applyLayers();
 
   // Branding
   $("brandHome").textContent = cfg.brand.name;
@@ -75,6 +78,7 @@
     .map(
       (ev, i) => `
       <div class="ev-card cons-frame border-anim anim reveal-arch" style="transition-delay:${i * 120}ms">
+        <span class="ornate-overlay" data-layer="frameOrnate" aria-hidden="true"></span>
         <span class="border-shimmer" aria-hidden="true"></span>
         <h3>${ev.title}</h3>
         <p class="ev-day">${ev.day}</p>
@@ -87,6 +91,8 @@
       </div>`
     )
     .join("");
+
+  applyLayers();
 
   // Live Streaming Permanen
   if (cfg.liveStream) {
@@ -119,20 +125,9 @@
     )
     .join("");
 
-  $("albumGrid").innerHTML = cfg.album
-    .map(
-      (a, idx) => `
-      <div class="a-frame cons-mini-anim anim reveal-zoom" data-group="album" data-idx="${idx}" style="transition-delay:${(idx % 2) * 70}ms">
-        <img src="${a.src}" alt="${a.caption || `Album ${idx + 1}`}" loading="lazy" />
-        <span>${a.caption || `Album ${idx + 1}`}</span>
-      </div>`
-    )
-    .join("");
-
   const lb = $("lb");
-  function openLB(group, idx) {
-    const list = group === "album" ? cfg.album : cfg.gallery;
-    const item = list[Number(idx)];
+  function openLB(idx) {
+    const item = cfg.gallery[Number(idx)];
     if (!item) return;
     $("lbImg").src = item.src;
     $("lbCap").textContent = item.caption || "";
@@ -140,14 +135,69 @@
   }
   $("galleryGrid").addEventListener("click", (e) => {
     const card = e.target.closest(".g-frame");
-    if (card) openLB("gallery", card.dataset.idx);
-  });
-  $("albumGrid").addEventListener("click", (e) => {
-    const card = e.target.closest(".a-frame");
-    if (card) openLB("album", card.dataset.idx);
+    if (card) openLB(card.dataset.idx);
   });
   $("lbX").addEventListener("click", () => lb.classList.remove("open"));
   lb.addEventListener("click", (e) => { if (e.target === lb) lb.classList.remove("open"); });
+
+  // Sampul Photo Album Koleksi (auto berganti foto) + Lightbox blur kiri/kanan
+  const albumList = Array.isArray(cfg.album) ? cfg.album : [];
+  if (albumList.length) {
+    $("albumCoverCount").textContent = `${albumList.length} FOTO`;
+    const imgA = $("albumCoverImgA");
+    const imgB = $("albumCoverImgB");
+    let coverIdx = 0;
+    let showA = true;
+    imgA.src = albumList[0].src;
+    imgA.classList.add("active");
+
+    setInterval(() => {
+      if (!$("gallerySection").classList.contains("is-visible")) return;
+      coverIdx = (coverIdx + 1) % albumList.length;
+      const incoming = showA ? imgB : imgA;
+      const outgoing = showA ? imgA : imgB;
+      incoming.src = albumList[coverIdx].src;
+      incoming.classList.add("active");
+      outgoing.classList.remove("active");
+      showA = !showA;
+    }, 3200);
+
+    const albumLb = $("albumLb");
+    let albIdx = 0;
+    function showAlbumPhoto(i) {
+      albIdx = (i + albumList.length) % albumList.length;
+      const item = albumList[albIdx];
+      $("albImg").src = item.src;
+      $("albCap").textContent = item.caption || `Album ${albIdx + 1}`;
+      $("albCounter").textContent = `${albIdx + 1} / ${albumList.length}`;
+    }
+    function openAlbum() {
+      showAlbumPhoto(coverIdx);
+      albumLb.classList.add("open");
+      albumLb.setAttribute("aria-hidden", "false");
+    }
+    function closeAlbum() {
+      albumLb.classList.remove("open");
+      albumLb.setAttribute("aria-hidden", "true");
+    }
+
+    $("albumCoverBtn").addEventListener("click", openAlbum);
+    $("albumCoverBtn").addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openAlbum(); }
+    });
+    $("albClose").addEventListener("click", closeAlbum);
+    $("albPrev").addEventListener("click", (e) => { e.stopPropagation(); showAlbumPhoto(albIdx - 1); });
+    $("albNext").addEventListener("click", (e) => { e.stopPropagation(); showAlbumPhoto(albIdx + 1); });
+    albumLb.addEventListener("click", (e) => { if (e.target === albumLb) closeAlbum(); });
+
+    // Dukungan geser layar (swipe) kiri/kanan di HP
+    let touchStartX = 0;
+    albumLb.addEventListener("touchstart", (e) => { touchStartX = e.changedTouches[0].clientX; }, { passive: true });
+    albumLb.addEventListener("touchend", (e) => {
+      const dx = e.changedTouches[0].clientX - touchStartX;
+      if (Math.abs(dx) > 45) showAlbumPhoto(albIdx + (dx < 0 ? 1 : -1));
+    }, { passive: true });
+  }
 
   // Wedding Gift
   $("giftList").innerHTML = cfg.gifts

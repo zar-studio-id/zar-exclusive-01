@@ -58,7 +58,9 @@ window.EXCLUSIVE_CONFIG = {
     midground: "assets/mid.webp",
     hanging: "assets/hanging.webp",
     fgLeft: "assets/fg-left.webp",
-    fgRight: "assets/fg-right.webp"
+    fgRight: "assets/fg-right.webp",
+    frameOrnate: "assets/frame-ornate.webp",
+    seamGarland: "assets/seam-garland.webp"
   },
 
   events: [
