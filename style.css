@@ -94,18 +94,18 @@ body.locked { overflow: hidden; height: 100svh; }
   border-radius: 6px;
 }
 .ornate-overlay {
-  position: absolute; inset: -6px; z-index: 5; pointer-events: none;
+  position: absolute; inset: -18px -16px; z-index: 5; pointer-events: none;
   background-size: 100% 100%; background-position: center; background-repeat: no-repeat;
-  opacity: 0.96;
+  opacity: 0.98;
   animation: frameGlow 6s ease-in-out infinite alternate;
 }
-.cover-card.cons-frame { padding: 48px 34px 40px; overflow: visible; }
-.quote-box.cons-frame { padding: 44px 32px 42px; overflow: visible; }
-.ev-card.cons-frame { padding: 44px 30px 40px; overflow: visible; }
-.stream-card.cons-frame { padding: 44px 30px 40px; overflow: visible; }
-.gift-wrap.cons-frame { padding: 44px 28px 40px; overflow: visible; }
-.wishes-card.cons-frame { padding: 42px 26px 38px; overflow: visible; }
-.album-cover-card.cons-frame { padding: 18px; overflow: visible; max-width: 312px; }
+.cover-card.cons-frame { width: 88%; max-width: 360px; padding: 54px 44px 48px; overflow: visible; border-color: transparent; }
+.quote-box.cons-frame { margin: 8px 6px; padding: 56px 42px 52px; overflow: visible; border-color: transparent; }
+.ev-card.cons-frame { margin: 10px 6px; padding: 58px 40px 52px; overflow: visible; border-color: transparent; }
+.stream-card.cons-frame { margin: 8px 6px; padding: 56px 40px 50px; overflow: visible; border-color: transparent; }
+.gift-wrap.cons-frame { margin: 8px 6px; padding: 56px 38px 50px; overflow: visible; border-color: transparent; }
+.wishes-card.cons-frame { margin: 8px 6px; padding: 54px 36px 48px; overflow: visible; border-color: transparent; }
+.album-cover-card.cons-frame { padding: 24px 22px; overflow: visible; max-width: 326px; border-color: transparent; }
 .cover-card > *:not(.ornate-overlay):not(.border-shimmer),
 .quote-box > *:not(.ornate-overlay):not(.border-shimmer),
 .ev-card > *:not(.ornate-overlay):not(.border-shimmer),
@@ -572,3 +572,23 @@ body.locked { overflow: hidden; height: 100svh; }
 @keyframes frameGlow { from { opacity: 0.90; } to { opacity: 1; } }
 @keyframes seamSway { from { transform: rotate(-0.9deg) translateY(0); } to { transform: rotate(0.9deg) translateY(5px); } }
 @keyframes doveGlide { 0% { transform: translateX(0) translateY(0); opacity: 0; } 10% { opacity: 0.92; } 50% { transform: translateX(250px) translateY(-18px); } 90% { opacity: 0.92; } 100% { transform: translateX(520px) translateY(-4px); opacity: 0; } }
+
+/* ===== BINGKAI OVAL UKIR EMAS MEWAH (MEMPELAI, PENUTUP & COVER) ===== */
+.royal-oval {
+  position: relative; background: transparent; border: none; box-shadow: none;
+  overflow: visible; padding: 0; border-radius: 999px;
+}
+.cover-oval.royal-oval { width: 132px; height: 176px; margin: 22px auto 26px; }
+.oval-portrait.royal-oval { width: 162px; height: 216px; margin: 30px auto 34px; }
+.arch-closing-photo.royal-oval { width: 162px; height: 216px; margin: 28px auto 34px; }
+.royal-oval img {
+  width: 100%; height: 100%; object-fit: cover; border-radius: 999px; display: block;
+  box-shadow: 0 16px 34px rgba(9,29,23,0.22);
+}
+.oval-ornate-overlay {
+  position: absolute; inset: -24% -24%; z-index: 4; pointer-events: none;
+  background-size: 100% 100%; background-position: center; background-repeat: no-repeat;
+  animation: frameGlow 5.5s ease-in-out infinite alternate;
+}
+.couple-block { padding: 14px 0; }
+.band { padding: 70px 18px; }
