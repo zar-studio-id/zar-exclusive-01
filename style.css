@@ -140,8 +140,8 @@ body.locked { overflow: hidden; height: 100svh; }
 .gift-wrap.cons-frame { padding: 82px 84px 72px; }
 /* Khusus RSVP: perbesar sedikit frame-ornate & beri ruang lega atas/samping */
 .wishes-card.cons-frame { padding: 132px 76px 96px; margin-top: 14px; margin-bottom: 14px; }
-.wishes-card.cons-frame .ornate-overlay { inset: -16px -18px; }
-.wishes-card.cons-frame::before { inset: 10% 13% 8% 13%; }
+.wishes-card.cons-frame .ornate-overlay { inset: -18px -20px; }
+.wishes-card.cons-frame::before { inset: 13% 16% 11% 16%; border-radius: 2px; }
 
 .album-cover-card { padding: 7px; max-width: 294px; border-radius: 10px; background: var(--paper); overflow: hidden; margin: 0 auto; }
 .album-cover-card .album-cover-stage { border-radius: 6px; }
