@@ -80,7 +80,9 @@
   if (L.hanging) $("hangingLayer").style.backgroundImage = `url('${L.hanging}')`;
   if (L.fgLeft) $("fgLeftLayer").style.backgroundImage = `url('${L.fgLeft}')`;
   if (L.fgRight) $("fgRightLayer").style.backgroundImage = `url('${L.fgRight}')`;
-  if (L.heroArch && $("heroArchImg")) $("heroArchImg").setAttribute("href", L.heroArch);
+  if (L.heroArch && $("heroArchImg")) $("heroArchImg").src = L.heroArch;
+  // Preload aset animasi hero agar langsung mulus tanpa jeda saat gerbang dibuka
+  [L.heroArch, L.dove, L.butterfly].filter(Boolean).forEach((u) => { const im = new Image(); im.src = u; });
 
   // Recycle layer animasi & bingkai ukir ke semua halaman (termasuk kartu dinamis)
   function applyLayers() {
@@ -296,7 +298,8 @@
   $("openBtn").addEventListener("click", () => {
     $("cover").classList.add("opened");
     document.body.classList.remove("locked");
-    $("heroStage").classList.add("play");
+    // Double rAF memastikan animasi ular hero-arch & objek 3D mulai mulus di Chrome Android
+    requestAnimationFrame(() => requestAnimationFrame(() => $("heroStage").classList.add("play")));
     musicBtn.classList.add("visible");
     menuBtn.classList.add("visible");
     window.scrollTo({ top: 0, behavior: "instant" });
@@ -361,7 +364,7 @@
   setInterval(cdTick, 1000);
 
   // RSVP & Ucapan (demoMode: true = lokal, false = SheetDB real-time)
-  const STORE = "zar_exclusive_exc01_wishes_v1";
+  const STORE = "zar_exclusive_exc01_wishes_v2";
   const isDemo = Boolean(cfg.demoMode);
   let wishes = [];
   try {

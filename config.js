@@ -20,8 +20,8 @@ window.EXCLUSIVE_CONFIG = {
   demoMode: true,
 
   couple: {
-    monogram: "A&C",
-    shortTitle: "Ardian & Clara",
+    monogram: "P&W",
+    shortTitle: "Pria & Wanita",
     dateDisplay: "18 . 07 . 2027",
     targetDateISO: "2027-07-18T09:00:00+07:00",
     coverPhoto: "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=800&q=80",
@@ -33,17 +33,17 @@ window.EXCLUSIVE_CONFIG = {
     saveDatePhoto: "https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=900&q=80",
     closingPhoto: "https://images.unsplash.com/photo-1529634806980-85c3dd6d34ac?auto=format&fit=crop&w=800&q=80",
     bride: {
-      nick: "Clara",
-      fullName: "Clara Aurelia Hartono",
-      childOrder: "Putri Pertama dari Bapak Wijaya Hartono & Ibu Melissa",
-      instagram: "@claraaurelia",
+      nick: "Nama Wanita",
+      fullName: "Nama Lengkap Mempelai Wanita",
+      childOrder: "Putri dari Bapak Nama Ayah & Ibu Nama Ibu",
+      instagram: "@instagram_wanita",
       photo: "https://images.unsplash.com/photo-1591604466107-ec97de577aff?auto=format&fit=crop&w=700&q=80"
     },
     groom: {
-      nick: "Ardian",
-      fullName: "Ardian Mahendra Kusuma",
-      childOrder: "Putra Kedua dari Bapak Hendra Kusuma & Ibu Ratna",
-      instagram: "@ardianmahendra",
+      nick: "Nama Pria",
+      fullName: "Nama Lengkap Mempelai Pria",
+      childOrder: "Putra dari Bapak Nama Ayah & Ibu Nama Ibu",
+      instagram: "@instagram_pria",
       photo: "https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&w=700&q=80"
     }
   },
@@ -79,8 +79,8 @@ window.EXCLUSIVE_CONFIG = {
       dateNum: "18",
       monthYear: "Juli 2027",
       time: "08:30 WIB - Selesai",
-      venue: "The Grand Glasshouse Pavilion",
-      address: "Jl. Senopati Raya No. 88, Jakarta Selatan",
+      venue: "Nama Gedung / Lokasi Akad",
+      address: "Alamat Lengkap Lokasi Acara",
       mapUrl: "https://maps.google.com/?q=Jakarta+Selatan"
     },
     {
@@ -89,8 +89,8 @@ window.EXCLUSIVE_CONFIG = {
       dateNum: "18",
       monthYear: "Juli 2027",
       time: "11:30 WIB - 14:30 WIB",
-      venue: "Imperial Conservatory Ballroom",
-      address: "Jl. Senopati Raya No. 88, Jakarta Selatan",
+      venue: "Nama Gedung / Lokasi Resepsi",
+      address: "Alamat Lengkap Lokasi Acara",
       mapUrl: "https://maps.google.com/?q=Jakarta+Selatan"
     }
   ],
@@ -140,14 +140,14 @@ window.EXCLUSIVE_CONFIG = {
   ],
 
   gifts: [
-    { bank: "BCA", accountNumber: "1234567890", accountName: "Ardian Mahendra Kusuma" },
-    { bank: "Mandiri", accountNumber: "1140012345678", accountName: "Clara Aurelia Hartono" }
+    { bank: "Nama Bank / E-Wallet 1", accountNumber: "Contoh Nomor Rekening", accountName: "Nama Pemilik Rekening" },
+    { bank: "Nama Bank / E-Wallet 2", accountNumber: "Contoh Nomor Rekening", accountName: "Nama Pemilik Rekening" }
   ],
 
   shippingGift: {
-    recipient: "Ardian Mahendra Kusuma",
-    phone: "085709141350",
-    address: "Jl. Senopati Raya No. 88, Jakarta Selatan (Contoh Alamat Klien)"
+    recipient: "Nama Penerima Kado",
+    phone: "Contoh Nomor WhatsApp",
+    address: "Contoh Alamat Lengkap Pengiriman Kado"
   },
 
   rsvpEndpoint: "https://sheetdb.io/api/v1/7t3g53jyyqrte",
@@ -156,7 +156,7 @@ window.EXCLUSIVE_CONFIG = {
     {
       name: "ZAR STUDIO",
       attendance: "Hadir",
-      message: "Selamat menempuh hidup baru Ardian & Clara. Semoga cinta dan keberkahan senantiasa menyertai langkah kalian!",
+      message: "Selamat menempuh hidup baru. Semoga cinta dan keberkahan senantiasa menyertai langkah kalian!",
       time: "Baru saja"
     }
   ]

@@ -4,12 +4,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Ardian &amp; Clara — Exclusive EXC-01 | Imperial Palace Conservatory | ZAR STUDIO</title>
+  <title>Pria &amp; Wanita — Exclusive EXC-01 | Imperial Palace Conservatory | ZAR STUDIO</title>
   <meta name="description" content="Undangan Digital 9-Layer 2.5D Motion Paket Exclusive — ZAR STUDIO" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css?v=6" />
+  <link rel="stylesheet" href="style.css?v=7" />
 </head>
 <body class="locked">
   <div class="shell">
@@ -41,10 +41,10 @@
         <span class="ornate-overlay" data-layer="frameOrnate" aria-hidden="true"></span>
         <span class="border-shimmer" aria-hidden="true"></span>
         <div class="cover-content">
-          <div class="monogram c-stagger c-d1" id="coverMonogram">A&amp;C</div>
+          <div class="monogram c-stagger c-d1" id="coverMonogram">P&amp;W</div>
           <p class="eyebrow c-stagger c-d2">THE ROYAL WEDDING OF</p>
           <div class="cover-divider c-stagger c-d3" aria-hidden="true"></div>
-          <h1 class="cover-title c-stagger c-d4" id="coverTitle">Ardian &amp; Clara</h1>
+          <h1 class="cover-title c-stagger c-d4" id="coverTitle">Pria &amp; Wanita</h1>
           <p class="dear c-stagger c-d5">Kepada Yth.</p>
           <p class="guest c-stagger c-d5" id="guestName">Nama Tamu</p>
           <button class="btn-main btn-shimmer c-stagger c-d6" id="openBtn" type="button">Buka Undangan</button>
@@ -78,23 +78,16 @@
 
         <!-- Layer 7: Bingkai Teks Transparan 2.5D Bermotif Kubah Kaca Conservatory -->
         <div class="hero-card z-7" id="heroCard">
+          <img id="heroArchImg" class="hero-arch-img" src="assets/hero-arch.webp" alt="" aria-hidden="true" />
           <svg class="hero-arch-svg" viewBox="0 0 360 480" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
-            <defs>
-              <!-- Mask "ular menyambung": gambar layer PNG hero-arch terbuka mengikuti jalur kubah -->
-              <mask id="heroArchMask" maskUnits="userSpaceOnUse">
-                <path class="arch-mask-stroke" d="M180,452 L34,452 L34,195 C34,92 98,32 180,32 C262,32 326,92 326,195 L326,452 L180,452" />
-              </mask>
-            </defs>
-            <!-- Layer gambar PNG transparan asli yang terbuka dengan animasi ular -->
-            <image id="heroArchImg" href="assets/hero-arch.webp" x="0" y="0" width="360" height="480" preserveAspectRatio="xMidYMid meet" mask="url(#heroArchMask)" />
-            <!-- Garis cahaya emas tipis yang memimpin ujung animasi ular lalu memudar halus -->
-            <path class="arch-snake-glow" d="M180,452 L34,452 L34,195 C34,92 98,32 180,32 C262,32 326,92 326,195 L326,452 L180,452" />
+            <path class="arch-snake-path" pathLength="1000" d="M180,450 L36,450 L36,196 C36,92 100,32 180,32 C260,32 324,92 324,196 L324,450 L180,450" />
+            <path class="arch-snake-head" pathLength="1000" d="M180,450 L36,450 L36,196 C36,92 100,32 180,32 C260,32 324,92 324,196 L324,450 L180,450" />
           </svg>
           <span class="hero-frame-sheen" aria-hidden="true"></span>
           <div class="hero-card-content">
-            <div class="monogram small" id="heroMonogram">A&amp;C</div>
+            <div class="monogram small" id="heroMonogram">P&amp;W</div>
             <p class="eyebrow">THE ROYAL WEDDING OF</p>
-            <h2 class="hero-names" id="heroNames">Ardian &amp; Clara</h2>
+            <h2 class="hero-names" id="heroNames">Pria &amp; Wanita</h2>
             <p class="hero-date" id="heroDate">18 . 07 . 2027</p>
             <button class="btn-outline-sm btn-shimmer" id="heroSaveBtn" type="button">Save The Date</button>
             <div class="scroll-pill" aria-hidden="true"><span></span></div>
@@ -330,7 +323,7 @@
             <span class="oval-ornate-overlay" data-layer="frameOval" aria-hidden="true"></span>
           </div>
           <p class="lead anim reveal-rise d1">Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Anda berkenan hadir dan memberikan doa restu.</p>
-          <h2 class="closing-names anim reveal-zoom d2" id="closingTitle">Ardian &amp; Clara</h2>
+          <h2 class="closing-names anim reveal-zoom d2" id="closingTitle">Pria &amp; Wanita</h2>
           <footer class="brand-foot anim reveal-rise d3">
             Crafted with ❤ by <a id="brandHome" target="_blank" rel="noopener noreferrer">ZAR STUDIO</a> •
             <a id="brandIg" target="_blank" rel="noopener noreferrer">@zar.studio.id</a> •
@@ -392,7 +385,7 @@
     <div class="toast" id="toast">Tersalin</div>
   </div>
 
-  <script src="config.js?v=6"></script>
-  <script src="script.js?v=6"></script>
+  <script src="config.js?v=7"></script>
+  <script src="script.js?v=7"></script>
 </body>
 </html>
