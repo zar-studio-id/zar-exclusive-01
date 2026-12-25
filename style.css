@@ -126,7 +126,13 @@ body.locked { overflow: hidden; height: 100svh; }
 .wishes-card.cons-frame::before { background: rgba(255, 253, 247, 0.96); }
 
 /* Safe padding lega sesuai bukaan bersih frame-ornate.webp (0 teks menempel lis emas) */
-.cover-card.cons-frame { padding: 82px 76px 74px; }
+.cover-card.cons-frame { padding: 108px 72px 96px; }
+.cover-card .monogram { font-size: 25px; margin-bottom: 4px; }
+.cover-card .eyebrow { font-size: 8.5px; letter-spacing: 0.2em; margin-bottom: 6px; }
+.cover-card .cover-title { font-size: 18px; line-height: 1.25; margin-bottom: 6px; }
+.cover-card .dear { font-size: 10.5px; }
+.cover-card .guest { font-size: 14px; margin: 2px 0 12px; }
+.cover-card .btn-main { padding: 9px 20px; font-size: 9.8px; }
 .quote-box.cons-frame { padding: 82px 88px 72px; }
 .ev-card.cons-frame { padding: 86px 82px 76px; }
 .stream-card.cons-frame { padding: 90px 86px 76px; }
@@ -640,15 +646,16 @@ body.locked { overflow: hidden; height: 100svh; }
   position: relative; background: transparent; border: none; box-shadow: none;
   overflow: visible; padding: 0; border-radius: 999px;
 }
-.cover-oval.royal-oval { width: 132px; height: 176px; margin: 22px auto 26px; }
-.oval-portrait.royal-oval { width: 162px; height: 216px; margin: 30px auto 34px; }
-.arch-closing-photo.royal-oval { width: 162px; height: 216px; margin: 28px auto 34px; }
+.cover-oval.royal-oval { width: 112px; height: 150px; margin: 30px auto 34px; }
+.oval-portrait.royal-oval { width: 166px; height: 222px; margin: 34px auto 38px; }
+.arch-closing-photo.royal-oval { width: 166px; height: 222px; margin: 32px auto 36px; }
 .royal-oval img {
-  width: 100%; height: 100%; object-fit: cover; border-radius: 999px; display: block;
-  box-shadow: 0 16px 34px rgba(9,29,23,0.22);
+  width: 100%; height: 100%; object-fit: cover; object-position: center 20%;
+  border-radius: 50%; display: block;
+  box-shadow: 0 14px 30px rgba(9,29,23,0.22);
 }
 .oval-ornate-overlay {
-  position: absolute; inset: -24% -24%; z-index: 4; pointer-events: none;
+  position: absolute; inset: -20% -19%; z-index: 4; pointer-events: none;
   background-size: 100% 100%; background-position: center; background-repeat: no-repeat;
   animation: frameGlow 5.5s ease-in-out infinite alternate;
 }
